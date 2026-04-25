@@ -4,6 +4,8 @@ import { db } from "@/lib/db";
 import { menuItems } from "@/lib/menu";
 import { mapDbOrderToOrder } from "@/lib/orders";
 
+export const dynamic = "force-dynamic";
+
 export default async function AdminPage() {
   const orders = await db.order.findMany({ orderBy: { createdAt: "desc" } });
   return (
