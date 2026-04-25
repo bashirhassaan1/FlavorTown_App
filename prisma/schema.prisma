@@ -1,0 +1,39 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum OrderStatus {
+  pending
+  confirmed
+  preparing
+  out_for_delivery
+  delivered
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String   @unique
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("users")
+}
+
+model Order {
+  id         Int         @id @default(autoincrement())
+  userName   String      @map("user_name")
+  userEmail  String      @map("user_email")
+  items      Json
+  totalPrice Float       @map("total_price")
+  status     OrderStatus @default(pending)
+  address    String
+  createdAt  DateTime    @default(now()) @map("created_at")
+
+  @@index([userEmail])
+  @@map("orders")
+}
